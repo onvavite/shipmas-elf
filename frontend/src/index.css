@@ -188,6 +188,17 @@ a {
   line-height: 1.55;
 }
 
+.demo-banner {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--pine-900);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .error-banner {
   margin: 0 26px;
   padding: 11px 13px;
