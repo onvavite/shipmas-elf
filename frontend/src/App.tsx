@@ -6,7 +6,7 @@ import WishlistPage from './pages/WishlistPage'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/shipmas-elf">
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<ChatPage />} />
