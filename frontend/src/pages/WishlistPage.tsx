@@ -175,7 +175,12 @@ export default function WishlistPage() {
           </button>
         </div>
 
-        <p className="share-url">{shareUrl()}</p>
+        <p className="share-url" title={shareUrl()}>
+          {(() => {
+            const url = shareUrl()
+            return url.length > 72 ? `${url.slice(0, 72)}…` : url
+          })()}
+        </p>
 
         <ul className="wishlist-list">
           {items.map((item, index) => (
