@@ -76,9 +76,9 @@ The tone should be warm, specific, and calm. No emojis in the UI. English only f
 
 ### Phase 3 — Parcel tracking
 
-- [ ] Carrier detection for USPS, UPS, FedEx, DHL, and local carriers
-- [ ] Tracking URL templates
-- [ ] Graceful fallback for unknown carriers
+- [x] Carrier detection for USPS, UPS, FedEx, DHL (client-side heuristics in the Pages demo; chat integration pending)
+- [x] Tracking URL templates (client-side, in the Pages demo)
+- [x] Graceful fallback for unknown carriers (client-side)
 
 ### Phase 4 — Card writer
 
@@ -89,13 +89,13 @@ The tone should be warm, specific, and calm. No emojis in the UI. English only f
 ### Phase 5 — Shared wishlist
 
 - [ ] "Add to wishlist" action in chat responses
-- [ ] Wishlist persistence (free KV store, URL-encoded list, or SQLite on backend)
-- [ ] Share page polish: copy link, item cards, optional notes
+- [x] Wishlist persistence (localStorage + URL-encoded share link, no backend)
+- [x] Share page polish: copy link, item cards, add/remove items (in the Pages demo)
 
 ### Phase 6 — Deployment
 
 - [ ] Deploy backend to Hugging Face Space or Render free tier
-- [ ] Deploy frontend to Vercel Hobby
+- [x] Deploy frontend (GitHub Pages live; Vercel Hobby still possible)
 - [ ] Configure `VITE_API_URL` and `CORS_ORIGINS`
 - [ ] Add health checks and basic logging
 
