@@ -17,6 +17,11 @@ const greeting: ChatMessage = {
     'Hello. I can help you find gifts, write cards, track parcels, and share wishlists for Merry Shipmas.',
 }
 
+// GitHub Pages demo is frontend-only: no backend is deployed there.
+// In local dev the Vite proxy forwards /api to the backend, so the
+// banner only appears in production builds without VITE_API_URL.
+const isDemoMode = !import.meta.env.DEV && !import.meta.env.VITE_API_URL
+
 const suggestions = [
   'Find a gift for a hiker who loves photography',
   'Write a short card for my sister',
@@ -90,6 +95,12 @@ export default function ChatPage() {
           <p className="chat-subtitle">
             Ask for gift ideas, parcel tracking links, card wording, or a shared wishlist.
           </p>
+          {isDemoMode && (
+            <p className="demo-banner" role="note">
+              Frontend-only demo — the chat backend isn&apos;t deployed yet, so messages
+              can&apos;t be answered here. The wishlist page works fully.
+            </p>
+          )}
         </div>
 
         {error && (
