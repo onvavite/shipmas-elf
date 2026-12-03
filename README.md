@@ -4,6 +4,12 @@ An AI Christmas concierge for the NERDCONF Merry Shipmas hackathon (December 12-
 
 This repository is currently a **scaffold**: it has the frontend shell, backend API skeleton, environment templates, and smoke tests, but not the full product features yet.
 
+## Live demo
+
+Frontend-only demo (no backend deployed yet): **https://onvavite.github.io/shipmas-elf/**
+
+What already works with no backend and no account: parcel tracking (UPS / FedEx / USPS / DHL detection with official carrier links) and the shared wishlist (saved on the device, the list travels inside the shared URL). The chat needs a deployed backend — see "Chat without a paid key" below.
+
 ## Concept
 
 Elf on the Chat is a festive, friendly assistant that turns holiday chaos into a short conversation:
@@ -124,6 +130,10 @@ npm run build
 | `OPENAI_TIMEOUT_SECONDS` | Request timeout | `30` |
 | `CORS_ORIGINS` | Allowed frontend origins | `http://localhost:5173,http://127.0.0.1:5173` |
 
+### Chat without a paid key
+
+The backend is provider-agnostic: point `OPENAI_BASE_URL` / `OPENAI_API_KEY` at any OpenAI-compatible provider. The documented fallback is Nebius Token Factory (see below); no credits have been committed to any provider yet, so chat stays off until a key is configured. The demo's parcel tracker and wishlist need no key at all.
+
 To use the Nebius Token Factory fallback, set:
 
 ```bash
@@ -168,7 +178,7 @@ Response:
 
 ## Deployment notes
 
-Do not deploy from this scaffold unless the hackathon plan calls for it.
+The frontend is deployed to GitHub Pages via `.github/workflows/pages.yml` (build on GitHub runners, SPA fallback via `404.html`). The backend is not deployed yet.
 
 - **Frontend:** build `frontend/` and deploy the `dist/` output to Vercel Hobby. `frontend/vercel.json` already rewrites SPA routes to `index.html`.
 - **Backend:** deploy `backend/` as a Dockerized FastAPI app to Hugging Face Spaces, or as a free Render web service. Set the same env vars there.
